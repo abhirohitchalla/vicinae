@@ -347,7 +347,14 @@ void NavigationController::setWindowActivated(bool value) {
 
 void NavigationController::toggleWindow() {
   if (m_windowOpened) {
-    if (m_windowActivated) {
+    // The macOS panel floats above every window, so when it is kept open after losing focus the toggle
+    // shortcut should hide it rather than re-focus it.
+#ifdef Q_OS_MACOS
+    const bool closeWhenInactive = !m_closeOnFocusLoss;
+#else
+    const bool closeWhenInactive = false;
+#endif
+    if (m_windowActivated || closeWhenInactive) {
       closeWindow();
       return;
     }

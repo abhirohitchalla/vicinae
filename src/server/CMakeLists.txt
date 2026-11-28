@@ -88,6 +88,15 @@ set(SRCS
 	src/theme.hpp
 	src/theme.cpp
 
+	src/services/ai/ai-service.hpp
+	src/services/ai/ai-service.cpp
+	src/services/ai/meeting-audio-capture.hpp
+	src/services/ai/meeting-audio-capture.cpp
+	src/services/ai/document-text-extractor.hpp
+	src/services/ai/document-text-extractor.cpp
+	src/extensions/ai/ai-extension.hpp
+	src/extensions/ai/ai-extension.cpp
+
 	src/script/script-command-file.cpp
 	src/script/script-output-tokenizer.cpp
 	src/script/script-metadata-store.cpp
@@ -675,6 +684,8 @@ if (APPLE)
 		src/services/autostart/macos-login-item.mm
 		src/services/desktop-notification/macos/macos-notification-client.hpp
 		src/services/desktop-notification/macos/macos-notification-client.mm
+		src/services/ai/meeting-audio-capture.mm
+		src/services/ai/document-text-extractor.mm
 	)
 	set_source_files_properties(
 		src/ui/image/mac-file-icon-loader.mm
@@ -695,6 +706,8 @@ if (APPLE)
 		src/services/permissions/macos-permission-service.mm
 		src/services/autostart/macos-login-item.mm
 		src/services/desktop-notification/macos/macos-notification-client.mm
+		src/services/ai/meeting-audio-capture.mm
+		src/services/ai/document-text-extractor.mm
 		PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
 	list(APPEND LIBS "-framework ServiceManagement" "-framework UserNotifications")
 
@@ -967,6 +980,7 @@ set(VICINAE_QML_FILES
 	src/qml/qml/LauncherWindow.qml
 	src/qml/qml/PopupMaterial.qml
 	src/qml/qml/ViciPopover.qml
+	src/qml/qml/AskAiView.qml
 	src/qml/qml/SearchBar.qml
 	src/qml/qml/GenericListView.qml
 	src/qml/qml/HoverResetOnModelChange.qml
@@ -1178,7 +1192,7 @@ endif()
 target_include_directories(${TARGET} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/src/qml ${CMAKE_CURRENT_SOURCE_DIR}/src/qml/markdown ${CMAKE_SOURCE_DIR}/vendor/kirigami-wheelhandler)
 target_link_libraries(${TARGET} PRIVATE ${LIBS})
 if(APPLE)
-	target_link_libraries(${TARGET} PRIVATE "-framework AppKit" "-framework QuartzCore" "-framework UniformTypeIdentifiers" "-framework Carbon" "-framework CoreServices" "-framework ApplicationServices" "-framework CoreAudio" "-framework CoreFoundation" "-framework Security" "-F/System/Library/PrivateFrameworks" "-framework login")
+	target_link_libraries(${TARGET} PRIVATE "-framework AppKit" "-framework QuartzCore" "-framework UniformTypeIdentifiers" "-framework Carbon" "-framework CoreServices" "-framework ApplicationServices" "-framework CoreAudio" "-framework CoreFoundation" "-framework CoreMedia" "-framework ScreenCaptureKit" "-framework PDFKit" "-framework Security" "-F/System/Library/PrivateFrameworks" "-framework login")
 endif()
 
 if(APPLE AND DEFINED ENV{VICINAE_CODESIGN_IDENTITY})

@@ -26,6 +26,7 @@ class ConfigBridge : public QObject {
   Q_PROPERTY(bool considerPreedit READ considerPreedit NOTIFY changed)
   Q_PROPERTY(bool activateOnSingleClick READ activateOnSingleClick NOTIFY changed)
   Q_PROPERTY(bool blurEnabled READ blurEnabled NOTIFY changed)
+  Q_PROPERTY(bool closeOnFocusLoss READ closeOnFocusLoss NOTIFY changed)
   Q_PROPERTY(QString windowMaterial READ windowMaterial NOTIFY changed)
 
 signals:
@@ -98,6 +99,7 @@ public:
   int windowHeight() const { return cfg().launcherWindow.size.height; }
   bool emacsMode() const { return KeyBindingService::getMode(cfg().keybinding) == KeyBindingMode::Emacs; }
   bool considerPreedit() const { return cfg().considerPreedit; }
+  bool closeOnFocusLoss() const { return cfg().closeOnFocusLoss; }
   bool activateOnSingleClick() const { return cfg().activateOnSingleClick; }
   QString windowMaterial() const {
     return QString::fromStdString(

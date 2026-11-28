@@ -17,6 +17,7 @@ class MacOSWindowAttached : public QObject {
   Q_PROPERTY(QString appearance READ appearance WRITE setAppearance NOTIFY appearanceChanged)
   Q_PROPERTY(QColor borderColor READ borderColor WRITE setBorderColor NOTIFY borderColorChanged)
   Q_PROPERTY(int borderWidth READ borderWidth WRITE setBorderWidth NOTIFY borderWidthChanged)
+  Q_PROPERTY(bool captureExcluded READ captureExcluded WRITE setCaptureExcluded NOTIFY captureExcludedChanged)
 
 signals:
   void enabledChanged();
@@ -26,6 +27,7 @@ signals:
   void appearanceChanged();
   void borderColorChanged();
   void borderWidthChanged();
+  void captureExcludedChanged();
 
 public:
   explicit MacOSWindowAttached(QObject *parent);
@@ -52,6 +54,9 @@ public:
   int borderWidth() const { return m_borderWidth; }
   void setBorderWidth(int value);
 
+  bool captureExcluded() const { return m_captureExcluded; }
+  void setCaptureExcluded(bool value);
+
   Q_INVOKABLE void animateIn(qreal anchorX = 0.5, qreal anchorY = 0.5);
   Q_INVOKABLE void animateOut(qreal anchorX = 0.5, qreal anchorY = 0.5);
 
@@ -63,6 +68,7 @@ private:
     void *backgroundColor = nullptr;
     bool hasShadow = true;
     long animationBehavior = 0;
+    unsigned long sharingType = 0;
   };
 
   void apply();
@@ -80,6 +86,7 @@ private:
   QString m_appearance;
   QColor m_borderColor;
   int m_borderWidth = 0;
+  bool m_captureExcluded = false;
   bool m_surfaceReady = false;
   bool m_pendingAnimateIn = false;
   qreal m_pendingAnchorX = 0.5;

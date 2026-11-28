@@ -43,3 +43,8 @@ heaptrack*
 
 .worktrees
 .envrc.local
+
+# local junk
+.DS_Store
+*.log
+Bulk transcriptor/

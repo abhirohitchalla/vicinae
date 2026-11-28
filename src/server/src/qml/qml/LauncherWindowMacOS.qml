@@ -21,8 +21,12 @@ LauncherWindow {
     MacOSWindow.appearance: Theme.isDark ? "dark" : "light"
     MacOSWindow.borderColor: Theme.mainWindowBorder
     MacOSWindow.borderWidth: Config.borderWidth
+    MacOSWindow.captureExcluded: true
 
     MacOSPanel.enabled: true
     MacOSPanel.windowLevel: MacOSPanel.Status
-    MacOSPanel.onResignKey: Nav.closeWindow()
+    MacOSPanel.onResignKey: {
+        if (Config.closeOnFocusLoss)
+            Nav.closeWindow();
+    }
 }

@@ -1,4 +1,5 @@
 #include "command-database.hpp"
+#include "extensions/ai/ai-extension.hpp"
 #include "extensions/browser/browser-extension.hpp"
 #include "extensions/clipboard/clipboard-extension.hpp"
 #include "extensions/calculator/calculator-extension.hpp"
@@ -31,6 +32,7 @@ const AbstractCommandRepository *CommandDatabase::findRepository(const QString &
 
 CommandDatabase::CommandDatabase(const ServiceRegistry &services) {
   registerRepository<ClipboardExtension>();
+  registerRepository<AiExtension>();
   registerRepository<FileExtension>();
   registerRepository<PowerManagementExtension>();
   registerRepository<BrowserExtension>();

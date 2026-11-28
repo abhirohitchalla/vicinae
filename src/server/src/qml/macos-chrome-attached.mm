@@ -227,6 +227,13 @@ void MacOSWindowAttached::setBorderWidth(int value) {
   apply();
 }
 
+void MacOSWindowAttached::setCaptureExcluded(bool value) {
+  if (m_captureExcluded == value) return;
+  m_captureExcluded = value;
+  emit captureExcludedChanged();
+  apply();
+}
+
 void MacOSWindowAttached::trackWindow(QWindow *window) {
   m_window = window;
   if (!m_window) return;
@@ -264,12 +271,14 @@ void MacOSWindowAttached::apply() {
     m_snapshot.backgroundColor = (void *)CFBridgingRetain(nswin.backgroundColor);
     m_snapshot.hasShadow = nswin.hasShadow;
     m_snapshot.animationBehavior = (long)nswin.animationBehavior;
+    m_snapshot.sharingType = (unsigned long)nswin.sharingType;
   }
 
   nswin.opaque = NO;
   nswin.backgroundColor = NSColor.clearColor;
   nswin.hasShadow = YES;
   nswin.animationBehavior = NSWindowAnimationBehaviorNone;
+  nswin.sharingType = m_captureExcluded ? NSWindowSharingNone : (NSWindowSharingType)m_snapshot.sharingType;
 
   installEffectView(nswin, m_blurEnabled, m_material == QStringLiteral("liquidGlass"),
                     materialFromString(m_material), m_appearance, m_cornerRadius, m_borderColor,
@@ -290,6 +299,7 @@ void MacOSWindowAttached::revert() {
     nswin.opaque = m_snapshot.opaque;
     nswin.hasShadow = m_snapshot.hasShadow;
     nswin.animationBehavior = (NSWindowAnimationBehavior)m_snapshot.animationBehavior;
+    nswin.sharingType = (NSWindowSharingType)m_snapshot.sharingType;
     if (m_snapshot.backgroundColor) {
       NSColor *bg = (NSColor *)CFBridgingRelease(m_snapshot.backgroundColor);
       m_snapshot.backgroundColor = nullptr;

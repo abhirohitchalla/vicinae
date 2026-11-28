@@ -19,6 +19,7 @@ HudWindow {
     MacOSWindow.cornerRadius: height / 2
     MacOSWindow.borderColor: Theme.mainWindowBorder
     MacOSWindow.borderWidth: Config.borderWidth
+    MacOSWindow.captureExcluded: true
 
     MacOSPanel.enabled: true
     MacOSPanel.windowLevel: MacOSPanel.Status

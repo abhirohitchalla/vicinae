@@ -96,9 +96,20 @@ public:
     return QUrl(m_baseUrl.value() + path);
   }
 
-  void setBearer(QString bearer) { m_bearer = std::move(bearer); }
+  void setBearer(QString bearer) {
+    if (bearer.isEmpty())
+      m_bearer.reset();
+    else
+      m_bearer = std::move(bearer);
+  }
   void setBaseUrl(QString url) { m_baseUrl = std::move(url); }
   void setUserAgent(QString agent) { m_userAgent = std::move(agent); }
+  void setGoogleApiKey(QString key) {
+    if (key.isEmpty())
+      m_googleApiKey.reset();
+    else
+      m_googleApiKey = std::move(key);
+  }
 
   template <glz::has_reflect T> QFuture<Result<T>> get(const QString &url, const RequestOptions &opts = {}) {
     auto req = createRequest(url, opts);
@@ -183,12 +194,20 @@ public:
     return parseResponse<T>(waitForReply(networkManager()->post(req, payload.c_str())));
   }
 
+  template <glz::has_reflect T> QFuture<Result<T>> postJson(const QString &url, const QByteArray &data) {
+    auto req = createRequest(url);
+    req.setHeader(QNetworkRequest::KnownHeaders::ContentTypeHeader, "application/json");
+    qInfo() << "[POST]" << req.url();
+    return parseResponse<T>(waitForReply(networkManager()->post(req, data)));
+  }
+
 private:
   QNetworkRequest createRequest(const QString &path, const RequestOptions &opts = {}) {
     QNetworkRequest req;
 
     req.setUrl(makeUrl(path));
     if (m_bearer) { req.setRawHeader("Authorization", QString("Bearer %1").arg(m_bearer.value()).toUtf8()); }
+    if (m_googleApiKey) { req.setRawHeader("x-goog-api-key", m_googleApiKey->toUtf8()); }
 
     req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, opts.cachePolicy);
     req.setAttribute(QNetworkRequest::Http2AllowedAttribute, opts.allowHttp2);
@@ -235,6 +254,7 @@ private:
   std::optional<QString> m_baseUrl;
   std::optional<QString> m_bearer;
   std::optional<QString> m_userAgent;
+  std::optional<QString> m_googleApiKey;
 };
 
 } // namespace http
